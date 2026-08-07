@@ -2,6 +2,7 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useEffect, useState } from "react";
+import { EmailButton } from "@/components/EmailButton";
 
 export function Footer() {
   const [time, setTime] = useState("");
@@ -28,13 +29,15 @@ export function Footer() {
 
   return (
     <>
-      {/* Spacer so page can scroll past content and reveal the fixed footer */}
-      <div className="pointer-events-none h-[min(72vh,720px)] w-full" aria-hidden />
+      <div
+        className="pointer-events-none h-[min(72vh,720px)] w-full"
+        aria-hidden
+      />
 
       <footer className="pointer-events-none fixed inset-x-0 bottom-0 z-0 flex h-[min(72vh,720px)] items-center justify-center overflow-hidden bg-footer px-6 text-center text-footer-text md:px-10">
         <motion.div
           style={{ y, opacity }}
-          className="pointer-events-auto mx-auto w-full max-w-5xl"
+          className="pointer-events-auto mx-auto flex w-full max-w-5xl flex-col items-center"
         >
           <div className="mx-auto mb-8 flex max-w-5xl flex-col items-center justify-center gap-2 text-sm text-footer-muted md:mb-12 md:flex-row md:gap-6 md:text-base">
             <span className="tabular-nums text-[#cfcfcf]">{time || "—"}</span>
@@ -49,12 +52,7 @@ export function Footer() {
             Hey, you’ve reached the bottom of the page! Flick me a message
             anytime.
           </p>
-          <a
-            href="mailto:designwithreni@gmail.com"
-            className="mt-4 inline-block text-sm text-footer-muted underline-offset-4 transition hover:text-footer-text hover:underline md:text-base"
-          >
-            designwithreni [at] gmail.com
-          </a>
+          <EmailButton />
         </motion.div>
       </footer>
     </>

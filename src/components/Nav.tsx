@@ -12,42 +12,42 @@ export function Nav() {
   const pathname = usePathname();
 
   return (
-    <nav
-      className="animate-nav-in fixed bottom-6 left-1/2 z-50 flex items-center gap-1 rounded-full bg-white px-2 py-2 shadow-[0_8px_30px_rgba(0,0,0,0.08)]"
-      aria-label="Primary"
-    >
-      {links.map(({ href, label, icon: Icon }) => {
-        const active =
-          href === "/"
-            ? pathname === "/"
-            : pathname.startsWith(href);
+    <div className="animate-nav-in pointer-events-none fixed inset-x-0 bottom-0 z-50 flex h-32 items-center justify-center">
+      <nav
+        className="pointer-events-auto flex items-center gap-0 rounded-full bg-white p-1 shadow-[0_8px_30px_rgba(0,0,0,0.08)]"
+        aria-label="Primary"
+      >
+        {links.map(({ href, label, icon: Icon }) => {
+          const active =
+            href === "/" ? pathname === "/" : pathname.startsWith(href);
 
-        return (
-          <Link
-            key={href}
-            href={href}
-            className={`flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
-              active
-                ? "bg-nav-inactive text-foreground"
-                : "text-foreground/70 hover:text-foreground"
-            }`}
-          >
-            <Icon active={active} />
-            {label}
-          </Link>
-        );
-      })}
-    </nav>
+          return (
+            <Link
+              key={href}
+              href={href}
+              className={`flex items-center gap-1 rounded-full px-3 py-2 text-sm font-semibold leading-none transition-colors ${
+                active
+                  ? "bg-[#e6e6e6] text-foreground"
+                  : "text-foreground hover:bg-black/[0.03]"
+              }`}
+            >
+              <Icon active={active} />
+              {label}
+            </Link>
+          );
+        })}
+      </nav>
+    </div>
   );
 }
 
 function HomeIcon({ active }: { active: boolean }) {
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden>
       <path
-        d="M2.5 7.2 8 2.8l5.5 4.4V13a1 1 0 0 1-1 1H9.2v-3.2H6.8V14H3.5a1 1 0 0 1-1-1V7.2Z"
+        d="M4.5 10.2 12 4.2l7.5 6V19a1.5 1.5 0 0 1-1.5 1.5h-3.75v-4.5h-4.5v4.5H6A1.5 1.5 0 0 1 4.5 19v-8.8Z"
         stroke="currentColor"
-        strokeWidth="1.4"
+        strokeWidth="1.5"
         strokeLinejoin="round"
         fill={active ? "currentColor" : "none"}
       />
@@ -57,21 +57,21 @@ function HomeIcon({ active }: { active: boolean }) {
 
 function ProfileIcon({ active }: { active: boolean }) {
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden>
       <circle
-        cx="8"
-        cy="5.5"
-        r="2.4"
+        cx="12"
+        cy="8"
+        r="3.25"
         stroke="currentColor"
-        strokeWidth="1.4"
+        strokeWidth="1.5"
         fill={active ? "currentColor" : "none"}
       />
       <path
-        d="M3.2 13.2c.7-2.2 2.4-3.4 4.8-3.4s4.1 1.2 4.8 3.4"
+        d="M5.5 19.25c1-3.1 3.35-4.75 6.5-4.75s5.5 1.65 6.5 4.75"
         stroke="currentColor"
-        strokeWidth="1.4"
+        strokeWidth="1.5"
         strokeLinecap="round"
-        fill={active ? "currentColor" : "none"}
+        fill="none"
       />
     </svg>
   );
