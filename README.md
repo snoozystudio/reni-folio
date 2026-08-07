@@ -25,6 +25,15 @@ npm run build
 npm start
 ```
 
+## Images
+
+All covers and case-study gallery images live in `public/projects/` and are committed to GitHub (no Framer CDN dependency).
+
 ## Deploy
 
-Push to GitHub, then connect the repo to Vercel (recommended) or enable GitHub Pages with a static export if preferred.
+```bash
+npx vercel login
+npx vercel --prod
+```
+
+Or import [snoozystudio/reni-folio](https://github.com/snoozystudio/reni-folio) from the Vercel dashboard.
