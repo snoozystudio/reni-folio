@@ -9,6 +9,8 @@ export type Project = {
   category: string;
   cover: string;
   href?: string;
+  /** Click left/right halves to cycle images (Framer carousels). */
+  carousel?: string[];
   role?: string;
   year?: string;
   paragraphs?: string[];
@@ -185,6 +187,13 @@ export const projects: Project[] = [
     title: "Assorted Illustrations",
     category: "Just for fun!",
     cover: "/projects/illustrations.png",
+    carousel: [
+      "/projects/illustrations.png",
+      "/projects/carousel/k8exroZSeKen4nESTEQD73wAac.jpg",
+      "/projects/carousel/zoRCtFoPfcr0xMz0ZhE8SMYty8.jpg",
+      "/projects/carousel/yY3pOSOoNKy4FtJ0c93587X3U.webp",
+      "/projects/carousel/p4akowbEru7xkAbKye7fnO86Jo.png",
+    ],
   },
   {
     slug: "mecca",
@@ -312,6 +321,12 @@ export const projects: Project[] = [
     title: "Assorted Lettering",
     category: "Personal Project",
     cover: "/projects/lettering.png",
+    carousel: [
+      "/projects/lettering.png",
+      "/projects/carousel/vseiRb1zIsVoiqdCH4xNRcVW98.png",
+      "/projects/carousel/uifjPA1BrU16SA9WTbebqSOs91Q.png",
+      "/projects/carousel/7ILNPqhkZ5I7XlZzYUxeJR1uGjE.png",
+    ],
   },
   {
     slug: "sustainability-at-envato",
@@ -355,6 +370,11 @@ export const projects: Project[] = [
     title: "Manggis & Friends",
     category: "Merch Design",
     cover: "/projects/manggis.png",
+    carousel: [
+      "/projects/manggis.png",
+      "/projects/carousel/knV0Zo3j5zXPcEcyBmaHbVUmV8s.jpg",
+      "/projects/carousel/3ZwG1u7mydHDwz8yqi8b0zrg0eY.jpg",
+    ],
   },
 ];
 

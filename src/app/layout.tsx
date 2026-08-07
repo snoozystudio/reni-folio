@@ -28,8 +28,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${instrumentSans.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans">
-        {children}
+      <body className="min-h-full font-sans">
+        <div className="relative z-10 min-h-screen bg-background pb-10">
+          {children}
+        </div>
         <Footer />
         <Nav />
       </body>
