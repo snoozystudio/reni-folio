@@ -85,8 +85,9 @@ export default async function WorkPage({
               alt={`${project.title} image ${index + 1}`}
               width={1920}
               height={1200}
-              className="h-auto w-full object-cover"
-              sizes="100vw"
+              quality={92}
+              className="h-auto w-full"
+              sizes="(max-width: 1440px) 100vw, 1440px"
               unoptimized={src.endsWith(".gif")}
             />
           </figure>
